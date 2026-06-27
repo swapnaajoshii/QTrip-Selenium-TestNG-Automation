@@ -1,6 +1,62 @@
-
 package qtriptest.pages;
 
+import java.util.List;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
 
 public class HistoryPage {
+    private WebDriver driver;
+    private String url = "https://qtrip-qa-web.labs.crio.do/pages/adventures/reservations/";
+
+    public HistoryPage(WebDriver driver) {
+        this.driver = driver;
+        PageFactory.initElements(driver, this);
+    }
+
+    public void navigateToHistoryPage() throws InterruptedException {
+        driver.get(url);
+        Thread.sleep(5000);
+    }
+
+    public boolean isBookingPresent(String adventureName) {
+        try {
+            List<WebElement> rows = driver.findElements(By.xpath("//table//tbody[@id='reservation-table']//tr"));
+            for (WebElement row : rows) {
+                if (row.getText().contains(adventureName)) {
+                    return true;
+                }
+            }
+        } catch (Exception e) {
+            return false;
+        }
+        return false;
+    }
+
+    public void cancelBooking(String adventureName) throws InterruptedException {
+        List<WebElement> rows = driver.findElements(By.xpath("//table//tbody[@id='reservation-table']//tr"));
+        for (WebElement row : rows) {
+            if (row.getText().contains(adventureName)) {
+                WebElement cancelButton = row.findElement(By.xpath(".//button[contains(@class,'cancel-button')]"));
+                cancelButton.click();
+                Thread.sleep(5000);
+                return;
+            }
+        }
+    }
+
+    public boolean isBookingCancelled(String adventureName) {
+        try {
+            List<WebElement> rows = driver.findElements(By.xpath("//table//tbody[@id='reservation-table']//tr"));
+            for (WebElement row : rows) {
+                if (row.getText().contains(adventureName)) {
+                    return false;
+                }
+            }
+        } catch (Exception e) {
+            return true;
+        }
+        return true;
+    }
 }
