@@ -24,9 +24,11 @@ public class HistoryPage {
         try {
             List<WebElement> rows = driver.findElements(By.xpath("//table//tbody[@id='reservation-table']//tr"));
             for (WebElement row : rows) {
-                String rowText = row.getText();
-                if (rowText.contains(adventureName.trim())) {
-                    return true;
+                List<WebElement> cells = row.findElements(By.tagName("td"));
+                for (WebElement cell : cells) {
+                    if (cell.getText().trim().contains(adventureName.trim())) {
+                        return true;
+                    }
                 }
             }
         } catch (Exception e) {
@@ -38,11 +40,14 @@ public class HistoryPage {
     public void cancelBooking(String adventureName) throws InterruptedException {
         List<WebElement> rows = driver.findElements(By.xpath("//table//tbody[@id='reservation-table']//tr"));
         for (WebElement row : rows) {
-            if (row.getText().contains(adventureName)) {
-                WebElement cancelButton = row.findElement(By.xpath(".//button[contains(@class,'cancel-button')]"));
-                cancelButton.click();
-                Thread.sleep(5000);
-                return;
+            List<WebElement> cells = row.findElements(By.tagName("td"));
+            for (WebElement cell : cells) {
+                if (cell.getText().contains(adventureName.trim())) {
+                    WebElement cancelButton = row.findElement(By.xpath(".//button[contains(@class,'cancel-button')]"));
+                    cancelButton.click();
+                    Thread.sleep(5000);
+                    return;
+                }
             }
         }
     }

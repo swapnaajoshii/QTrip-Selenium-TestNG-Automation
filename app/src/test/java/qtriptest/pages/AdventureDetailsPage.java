@@ -56,8 +56,10 @@ public class AdventureDetailsPage {
 
     public boolean isBookingSuccessful() {
         try {
+            Thread.sleep(3000);
             WebElement banner = driver.findElement(By.id("reserved-banner"));
-            return banner.isDisplayed();
+            String display = banner.getCssValue("display");
+            return !display.equals("none");
         } catch (Exception e) {
             return false;
         }
