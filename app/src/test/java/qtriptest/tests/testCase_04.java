@@ -43,7 +43,7 @@ public class testCase_04 {
 
         // Parse and book all datasets
         String[] datasets = {dataset1, dataset2, dataset3};
-        String[] adventureNames = new String[3];
+        String[] guestNames = new String[3];
 
         for (int i = 0; i < datasets.length; i++) {
             String[] parts = datasets[i].split(";");
@@ -52,7 +52,7 @@ public class testCase_04 {
             String guestName = parts[2];
             String date = parts[3];
             String count = parts[4];
-            adventureNames[i] = adventureName;
+            guestNames[i] = guestName;
 
             // Search and select city
             driver.get("https://qtrip-qa-web.labs.crio.do");
@@ -77,18 +77,18 @@ public class testCase_04 {
         historyPage.navigateToHistoryPage();
         Thread.sleep(3000);
 
-        // Verify all bookings are present
-        for (String adventureName : adventureNames) {
-            Assert.assertTrue(historyPage.isBookingPresent(adventureName),
-                    "Booking not found for " + adventureName);
+        // Verify all bookings are present (by guest name)
+        for (String guestName : guestNames) {
+            Assert.assertTrue(historyPage.isBookingPresent(guestName),
+                    "Booking not found for " + guestName);
         }
 
         // Cancel all bookings and verify
-        for (String adventureName : adventureNames) {
-            historyPage.cancelBooking(adventureName);
+        for (String guestName : guestNames) {
+            historyPage.cancelBooking(guestName);
             historyPage.navigateToHistoryPage();
-            Assert.assertTrue(historyPage.isBookingCancelled(adventureName),
-                    "Booking not cancelled for " + adventureName);
+            Assert.assertTrue(historyPage.isBookingCancelled(guestName),
+                    "Booking not cancelled for " + guestName);
         }
 
         // Logout
