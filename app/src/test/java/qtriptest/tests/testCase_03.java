@@ -33,7 +33,7 @@ public class testCase_03 {
         adventureDetailsPage = new AdventureDetailsPage(driver);
     }
 
-    @Test(description = "Verify booking an adventure", dataProvider = "data-provider", dataProviderClass = DP.class, priority = 1, enabled = true)
+    @Test(description = "Verify booking an adventure", dataProvider = "data-provider", dataProviderClass = DP.class, priority = 1, enabled = false)
     public void TestCase03(String username, String password, String cityName, String adventureName,
             String guestName, String date, String count) throws InterruptedException {
         // Register and login

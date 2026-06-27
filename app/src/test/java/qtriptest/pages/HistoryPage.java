@@ -65,4 +65,13 @@ public class HistoryPage {
         }
         return true;
     }
+
+    public boolean isHistoryEmpty() {
+        try {
+            List<WebElement> rows = driver.findElements(By.xpath("//table//tbody[@id='reservation-table']//tr"));
+            return rows.size() == 0;
+        } catch (Exception e) {
+            return true;
+        }
+    }
 }

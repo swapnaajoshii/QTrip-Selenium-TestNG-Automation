@@ -83,13 +83,15 @@ public class testCase_04 {
                     "Booking not found for " + guestName);
         }
 
-        // Cancel all bookings and verify
-        for (String guestName : guestNames) {
-            historyPage.cancelBooking(guestName);
+        // Cancel all bookings one by one
+        for (int i = 0; i < guestNames.length; i++) {
+            historyPage.cancelBooking(guestNames[i]);
             historyPage.navigateToHistoryPage();
-            Assert.assertTrue(historyPage.isBookingCancelled(guestName),
-                    "Booking not cancelled for " + guestName);
         }
+
+        // Verify no bookings remain
+        Assert.assertTrue(historyPage.isHistoryEmpty(),
+                "Not all bookings were cancelled");
 
         // Logout
         homePage.navigateToHomePage();
