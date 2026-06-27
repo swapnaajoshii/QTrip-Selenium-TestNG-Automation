@@ -25,7 +25,7 @@ public class testCase_01 {
         loginPage = new LoginPage(driver);
     }
 
-    @Test(description = "Verify registration, login and logout flow", dataProvider = "data-provider", dataProviderClass = DP.class, enabled = false)
+    @Test(description = "Verify registration, login and logout flow", dataProvider = "data-provider", dataProviderClass = DP.class, enabled = true)
     public void TestCase01(String username, String password) throws InterruptedException {
         homePage.navigateToHomePage();
 

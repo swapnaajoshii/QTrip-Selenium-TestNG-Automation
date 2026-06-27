@@ -30,7 +30,7 @@ public class testCase_02 {
         adventurePage = new AdventurePage(driver);
     }
 
-    @Test(description = "Verify city search and adventure filtering", dataProvider = "data-provider", dataProviderClass = DP.class, priority = 1, enabled = false)
+    @Test(description = "Verify city search and adventure filtering", dataProvider = "data-provider", dataProviderClass = DP.class, priority = 1, enabled = true)
     public void TestCase02(String cityName, String categoryFilter, String durationFilter,
             String expectedFilteredResults, String expectedUnFilteredResults) throws InterruptedException {
         homePage.navigateToHomePage();
