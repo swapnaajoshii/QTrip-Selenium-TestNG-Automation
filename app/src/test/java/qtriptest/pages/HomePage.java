@@ -7,7 +7,7 @@ import org.openqa.selenium.support.PageFactory;
 
 public class HomePage {
     private WebDriver driver;
-    private String url = "https://qtrip-qa-web.labs.crio.do";
+    private String url = "https://qtripdynamic-qa-frontend.crio.do";
 
     @FindBy(xpath = "//a[text()='Register']")
     private WebElement registerButton;
