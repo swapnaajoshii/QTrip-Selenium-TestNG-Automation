@@ -24,7 +24,8 @@ public class HistoryPage {
         try {
             List<WebElement> rows = driver.findElements(By.xpath("//table//tbody[@id='reservation-table']//tr"));
             for (WebElement row : rows) {
-                if (row.getText().contains(adventureName)) {
+                String rowText = row.getText();
+                if (rowText.contains(adventureName.trim())) {
                     return true;
                 }
             }

@@ -43,7 +43,15 @@ public class AdventureDetailsPage {
         personField.sendKeys(count);
 
         driver.findElement(By.xpath("//button[text()='Reserve']")).click();
-        Thread.sleep(5000);
+        Thread.sleep(3000);
+
+        // Handle the success alert if present
+        try {
+            driver.switchTo().alert().accept();
+        } catch (Exception e) {
+            // No alert present
+        }
+        Thread.sleep(3000);
     }
 
     public boolean isBookingSuccessful() {

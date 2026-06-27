@@ -75,6 +75,7 @@ public class testCase_04 {
 
         // Navigate to history page
         historyPage.navigateToHistoryPage();
+        Thread.sleep(3000);
 
         // Verify all bookings are present
         for (String adventureName : adventureNames) {
@@ -85,6 +86,7 @@ public class testCase_04 {
         // Cancel all bookings and verify
         for (String adventureName : adventureNames) {
             historyPage.cancelBooking(adventureName);
+            historyPage.navigateToHistoryPage();
             Assert.assertTrue(historyPage.isBookingCancelled(adventureName),
                     "Booking not cancelled for " + adventureName);
         }
