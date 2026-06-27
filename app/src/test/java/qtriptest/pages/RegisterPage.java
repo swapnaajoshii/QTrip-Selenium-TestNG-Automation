@@ -8,15 +8,15 @@ import org.openqa.selenium.support.PageFactory;
 
 public class RegisterPage {
     private WebDriver driver;
-    private String url = "https://qtripdynamic-qa-frontend.crio.do/pages/register/";
+    private String url = "https://qtrip-qa-web.labs.crio.do/pages/register/";
 
     @FindBy(name = "email")
     private WebElement usernameInput;
 
-    @FindBy(name = "passwd")
+    @FindBy(name = "password")
     private WebElement passwordInput;
 
-    @FindBy(name = "confirmpasswd")
+    @FindBy(name = "confirmpassword")
     private WebElement confirmPasswordInput;
 
     @FindBy(xpath = "//button[text()='Register Now']")

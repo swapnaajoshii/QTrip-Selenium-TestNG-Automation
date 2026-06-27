@@ -7,12 +7,12 @@ import org.openqa.selenium.support.PageFactory;
 
 public class LoginPage {
     private WebDriver driver;
-    private String url = "https://qtripdynamic-qa-frontend.crio.do/pages/login/";
+    private String url = "https://qtrip-qa-web.labs.crio.do/pages/login/";
 
     @FindBy(name = "email")
     private WebElement usernameInput;
 
-    @FindBy(name = "passwd")
+    @FindBy(name = "password")
     private WebElement passwordInput;
 
     @FindBy(xpath = "//button[text()='Login to QTrip']")
@@ -39,7 +39,7 @@ public class LoginPage {
 
     public boolean isLoginSuccessful() {
         String currentUrl = driver.getCurrentUrl();
-        return currentUrl.equals("https://qtripdynamic-qa-frontend.crio.do/") 
-            || currentUrl.equals("https://qtripdynamic-qa-frontend.crio.do");
+        return currentUrl.equals("https://qtrip-qa-web.labs.crio.do/") 
+            || currentUrl.equals("https://qtrip-qa-web.labs.crio.do");
     }
 }
