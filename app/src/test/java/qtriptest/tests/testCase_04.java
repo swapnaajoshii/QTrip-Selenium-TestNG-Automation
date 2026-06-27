@@ -33,7 +33,7 @@ public class testCase_04 {
         historyPage = new HistoryPage(driver);
     }
 
-    @Test(description = "Verify booking history and cancellation", dataProvider = "data-provider", dataProviderClass = DP.class, priority = 1, enabled = true)
+    @Test(description = "Verify booking history and cancellation", dataProvider = "data-provider", dataProviderClass = DP.class, priority = 4, groups = {"Reliability Flow"}, enabled = true)
     public void TestCase04(String username, String password, String dataset1, String dataset2,
             String dataset3) throws InterruptedException {
         // Register and login
