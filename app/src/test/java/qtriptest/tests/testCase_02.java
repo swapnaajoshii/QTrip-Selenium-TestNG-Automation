@@ -80,8 +80,12 @@ public class testCase_02 {
             homePage.navigateToHomePage();
             homePage.logoutUser();
             test.log(LogStatus.PASS, "Logged out successfully");
+
+            String screenshot = ReportSingleton.captureScreenshot(driver, "TestCase02_" + System.currentTimeMillis());
+            test.log(LogStatus.INFO, test.addScreenCapture(screenshot));
         } catch (Exception e) {
-            test.log(LogStatus.FAIL, e.getMessage());
+            String screenshot = ReportSingleton.captureScreenshot(driver, "TestCase02_FAIL_" + System.currentTimeMillis());
+            test.log(LogStatus.FAIL, e.getMessage() + test.addScreenCapture(screenshot));
             throw e;
         } finally {
             ReportSingleton.endTest(test);

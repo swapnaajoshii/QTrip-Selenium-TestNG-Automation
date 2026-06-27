@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extentreports>
+    <configuration>
+        <theme>standard</theme>
+        <encoding>UTF-8</encoding>
+        <protocol>https</protocol>
+        <documentTitle>QTrip Regression Suite</documentTitle>
+        <reportName>Regression test for QTrip</reportName>
+        <reportHeadline></reportHeadline>
+    </configuration>
+</extentreports>

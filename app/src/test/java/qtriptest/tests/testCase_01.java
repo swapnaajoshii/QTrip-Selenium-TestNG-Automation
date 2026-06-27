@@ -50,8 +50,12 @@ public class testCase_01 {
             homePage.logoutUser();
             Assert.assertTrue(homePage.isUserLoggedOut(), "User is not logged out");
             test.log(LogStatus.PASS, "User logged out successfully");
+
+            String screenshot = ReportSingleton.captureScreenshot(driver, "TestCase01_" + System.currentTimeMillis());
+            test.log(LogStatus.INFO, test.addScreenCapture(screenshot));
         } catch (Exception e) {
-            test.log(LogStatus.FAIL, e.getMessage());
+            String screenshot = ReportSingleton.captureScreenshot(driver, "TestCase01_FAIL_" + System.currentTimeMillis());
+            test.log(LogStatus.FAIL, e.getMessage() + test.addScreenCapture(screenshot));
             throw e;
         } finally {
             ReportSingleton.endTest(test);

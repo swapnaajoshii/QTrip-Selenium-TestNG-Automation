@@ -30,6 +30,9 @@ dependencies {
     
     // https://mvnrepository.com/artifact/com.relevantcodes/extentreports
     implementation group: 'com.relevantcodes', name: 'extentreports' , version: '2.40.2'
+
+    // https://mvnrepository.com/artifact/commons-io/commons-io
+    implementation group: 'commons-io', name: 'commons-io', version: '2.11.0'
 }
 
 // Additional config for Crio workspace

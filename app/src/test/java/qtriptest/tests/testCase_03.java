@@ -62,11 +62,15 @@ public class testCase_03 {
                     "Booking was not successful");
             test.log(LogStatus.PASS, "Adventure booked successfully");
 
+            String screenshot = ReportSingleton.captureScreenshot(driver, "TestCase03_" + System.currentTimeMillis());
+            test.log(LogStatus.INFO, test.addScreenCapture(screenshot));
+
             homePage.navigateToHomePage();
             homePage.logoutUser();
             test.log(LogStatus.PASS, "Logged out successfully");
         } catch (Exception e) {
-            test.log(LogStatus.FAIL, e.getMessage());
+            String screenshot = ReportSingleton.captureScreenshot(driver, "TestCase03_FAIL_" + System.currentTimeMillis());
+            test.log(LogStatus.FAIL, e.getMessage() + test.addScreenCapture(screenshot));
             throw e;
         } finally {
             ReportSingleton.endTest(test);

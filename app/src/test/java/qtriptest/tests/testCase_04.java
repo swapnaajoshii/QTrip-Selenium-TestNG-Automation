@@ -85,6 +85,9 @@ public class testCase_04 {
             }
             test.log(LogStatus.PASS, "All bookings verified in history");
 
+            String screenshot = ReportSingleton.captureScreenshot(driver, "TestCase04_history_" + System.currentTimeMillis());
+            test.log(LogStatus.INFO, test.addScreenCapture(screenshot));
+
             for (int i = 0; i < guestNames.length; i++) {
                 historyPage.cancelBooking(guestNames[i]);
                 historyPage.navigateToHistoryPage();
@@ -97,8 +100,12 @@ public class testCase_04 {
             homePage.navigateToHomePage();
             homePage.logoutUser();
             test.log(LogStatus.PASS, "Logged out successfully");
+
+            String finalScreenshot = ReportSingleton.captureScreenshot(driver, "TestCase04_final_" + System.currentTimeMillis());
+            test.log(LogStatus.INFO, test.addScreenCapture(finalScreenshot));
         } catch (Exception e) {
-            test.log(LogStatus.FAIL, e.getMessage());
+            String screenshot = ReportSingleton.captureScreenshot(driver, "TestCase04_FAIL_" + System.currentTimeMillis());
+            test.log(LogStatus.FAIL, e.getMessage() + test.addScreenCapture(screenshot));
             throw e;
         } finally {
             ReportSingleton.endTest(test);
